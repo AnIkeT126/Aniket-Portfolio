@@ -425,6 +425,24 @@ export const education = {
     { label: "CGPA", value: "9.68", note: "Highest SGPA 9.91" },
     { label: "Rank", value: "Rank 1", note: "in 7 of 8 semesters" },
   ],
+  earlier: [
+    {
+      school: "Central Board of Secondary Education (CBSE)",
+      degree: "Intermediate (Class XII)",
+      dates: "May 2019",
+      stats: [
+        { label: "Percentage", value: "94%", note: "95/100 in Physics, Chemistry & Mathematics" },
+      ],
+    },
+    {
+      school: "Indian Certificate of Secondary Education (ICSE)",
+      degree: "High School (Class X)",
+      dates: "May 2017",
+      stats: [
+        { label: "Percentage", value: "92%", note: "" },
+      ],
+    },
+  ],
 } as const;
 
 export const highlights = [
@@ -439,3 +457,4 @@ export const highlights = [
   { title: "BNP Paribas PPO", detail: "Converted a 6-month Software Engineering internship into a full-time Associate Software Engineer offer based on performance." },
   
 ] as const;
+
