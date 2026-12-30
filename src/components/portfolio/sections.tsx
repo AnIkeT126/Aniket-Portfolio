@@ -94,7 +94,7 @@ export function Education() {
 
           <dl
             className={cn(
-              "grid gap-6 border-t pt-4 md:border-t-0 md:border-l md:pt-0 md:pr-4 md:pl-6",
+              "grid gap-4 border-t pt-4 sm:gap-6 md:border-t-0 md:border-l md:pt-0 md:pr-4 md:pl-6",
               education.stats.length > 1 ? "grid-cols-2" : "grid-cols-1",
             )}
           >
@@ -103,7 +103,7 @@ export function Education() {
                 <dt className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
                   {stat.label}
                 </dt>
-                <dd className="mt-1 font-mono text-2xl font-semibold whitespace-nowrap text-(--spot) sm:text-3xl">
+                <dd className="mt-1 font-mono text-xl leading-tight font-semibold text-(--spot) sm:text-2xl lg:text-3xl lg:whitespace-nowrap">
                   {stat.value}
                 </dd>
                 {"note" in stat && stat.note && (
@@ -135,7 +135,7 @@ export function Education() {
 
               <dl
                 className={cn(
-                  "grid gap-6 border-t pt-4 md:border-t-0 md:border-l md:pt-0 md:pr-4 md:pl-6",
+                  "grid gap-4 border-t pt-4 sm:gap-6 md:border-t-0 md:border-l md:pt-0 md:pr-4 md:pl-6",
                   edu.stats.length > 1 ? "grid-cols-2" : "grid-cols-1",
                 )}
               >
@@ -144,7 +144,7 @@ export function Education() {
                     <dt className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
                       {stat.label}
                     </dt>
-                    <dd className="mt-1 font-mono text-2xl font-semibold whitespace-nowrap text-(--spot) sm:text-3xl">
+                    <dd className="mt-1 font-mono text-xl leading-tight font-semibold text-(--spot) sm:text-2xl lg:text-3xl lg:whitespace-nowrap">
                       {stat.value}
                     </dd>
                     {"note" in stat && stat.note && (
@@ -189,6 +189,7 @@ export function Education() {
     </Section>
   );
 }
+
 
 
 export function Contact() {
