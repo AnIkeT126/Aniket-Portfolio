@@ -70,103 +70,126 @@ export function Skills() {
   );
 }
 
+const CARD_GRID_CLASS =
+  "spotlight-card grid gap-5 rounded-xl border bg-surface p-5 md:grid-cols-[minmax(0,1fr)_28rem] lg:grid-cols-[minmax(0,1fr)_32rem] md:items-center sm:p-6";
+
 export function Education() {
-return (
-  <Section id="education" index="05" label="Education & highlights" title="Scholastic highlights">
-    {/* B.Tech Primary Card */}
-    <Reveal>
-      <div
-        onPointerMove={trackPointer}
-        className="spotlight-card grid gap-5 rounded-xl border bg-surface p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center sm:p-6"
-      >
-        <div className="flex min-w-0 gap-4">
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg border bg-background/60">
-            <GraduationCap className="size-5 text-brand" aria-hidden />
-          </span>
-          <div className="min-w-0">
-            <h3 className="text-lg font-semibold tracking-tight">{education.school}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{education.degree}</p>
-            <p className="mt-2 font-mono text-xs text-muted-foreground">{education.dates}</p>
-          </div>
-        </div>
-        <dl className="grid grid-cols-2 gap-6 border-t pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
-          {education.stats.map((stat, i) => (
-            <div key={stat.label} style={spot(i)}>
-              <dt className="font-mono text-xs tracking-wider text-muted-foreground uppercase">{stat.label}</dt>
-              <dd className="mt-1 font-mono text-2xl font-semibold whitespace-nowrap text-(--spot) sm:text-3xl">{stat.value}</dd>
-              {"note" in stat && stat.note && (
-                <dd className="mt-1 text-xs text-muted-foreground">{stat.note}</dd>
-              )}
+  return (
+    <Section id="education" index="05" label="Education & highlights" title="Scholastic highlights">
+      {/* Higher Education: Amrita Vishwa Vidyapeetham */}
+      <Reveal>
+        <div onPointerMove={trackPointer} className={CARD_GRID_CLASS}>
+          <div className="flex min-w-0 gap-4">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg border bg-background/60">
+              <GraduationCap className="size-5 text-brand" aria-hidden />
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-lg font-semibold tracking-tight">{education.school}</h3>
+              <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">
+                {education.degree}
+              </p>
+              <p className="mt-2 font-mono text-xs text-muted-foreground">{education.dates}</p>
             </div>
-          ))}
-        </dl>
-      </div>
-    </Reveal>
+          </div>
 
-    {/* Earlier Education: Intermediate (CBSE) & High School (ICSE) */}
-    <div className="mt-4 flex flex-col gap-4">
-      {education.earlier.map((edu, idx) => (
-        <Reveal key={edu.degree} delay={(idx + 1) * 0.04}>
-          <div
-            onPointerMove={trackPointer}
-            className="spotlight-card grid gap-5 rounded-xl border bg-surface p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center sm:p-6"
+          <dl
+            className={cn(
+              "grid gap-6 border-t pt-4 md:border-t-0 md:border-l md:pt-0 md:pr-4 md:pl-6",
+              education.stats.length > 1 ? "grid-cols-2" : "grid-cols-1",
+            )}
           >
-            <div className="flex min-w-0 gap-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg border bg-background/60">
-                <GraduationCap className="size-5 text-brand" aria-hidden />
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-lg font-semibold tracking-tight">{edu.degree}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{edu.school}</p>
-                <p className="mt-2 font-mono text-xs text-muted-foreground">{edu.dates}</p>
+            {education.stats.map((stat, i) => (
+              <div key={stat.label} style={spot(i)} className="min-w-0">
+                <dt className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
+                  {stat.label}
+                </dt>
+                <dd className="mt-1 font-mono text-2xl font-semibold whitespace-nowrap text-(--spot) sm:text-3xl">
+                  {stat.value}
+                </dd>
+                {"note" in stat && stat.note && (
+                  <dd className="mt-1 text-xs text-muted-foreground">{stat.note}</dd>
+                )}
               </div>
-            </div>
-            <dl
-              className={cn(
-                "grid gap-6 border-t pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6",
-                edu.stats.length > 1 ? "grid-cols-2" : "grid-cols-1 md:min-w-[14rem]",
-              )}
-            >
-              {edu.stats.map((stat, i) => (
-                <div key={stat.label} style={spot(i)}>
-                  <dt className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-                    {stat.label}
-                  </dt>
-                  <dd className="mt-1 font-mono text-2xl font-semibold whitespace-nowrap text-(--spot) sm:text-3xl">
-                    {stat.value}
-                  </dd>
-                  {"note" in stat && stat.note && (
-                    <dd className="mt-1 text-xs text-muted-foreground">{stat.note}</dd>
-                  )}
-                </div>
-              ))}
-            </dl>
-          </div>
-        </Reveal>
-      ))}
-    </div>
+            ))}
+          </dl>
+        </div>
+      </Reveal>
 
-    {/* Scholastic Highlights */}
-    <ul className="mt-4 flex flex-col gap-3">
-      {highlights.map((h, i) => (
-        <li key={h.title}>
-          <Reveal delay={i * 0.04} className="h-full">
-            <div
-              style={spot(i)}
-              onPointerMove={trackPointer}
-              className={cn("spotlight-card h-full rounded-xl border bg-surface p-5", i === 0 && "border-2 border-brand-4 bg-brand-4/10 p-7")}
-            >
-              <Award className="size-4 text-(--spot)" aria-hidden />
-              <h3 className={cn("mt-3 font-semibold tracking-tight", i === 0 ? "text-3xl text-brand-4" : "text-lg")}>{h.title}</h3>
-              <p className="mt-1.5 text-base leading-relaxed text-foreground/85">{h.detail}</p>
+      {/* Earlier Education: Intermediate (CBSE) & High School (ICSE) */}
+      <div className="mt-4 flex flex-col gap-4">
+        {education.earlier.map((edu, idx) => (
+          <Reveal key={edu.degree} delay={(idx + 1) * 0.04}>
+            <div onPointerMove={trackPointer} className={CARD_GRID_CLASS}>
+              <div className="flex min-w-0 gap-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg border bg-background/60">
+                  <GraduationCap className="size-5 text-brand" aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-lg font-semibold tracking-tight">{edu.degree}</h3>
+                  <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">
+                    {edu.school}
+                  </p>
+                  <p className="mt-2 font-mono text-xs text-muted-foreground">{edu.dates}</p>
+                </div>
+              </div>
+
+              <dl
+                className={cn(
+                  "grid gap-6 border-t pt-4 md:border-t-0 md:border-l md:pt-0 md:pr-4 md:pl-6",
+                  edu.stats.length > 1 ? "grid-cols-2" : "grid-cols-1",
+                )}
+              >
+                {edu.stats.map((stat, i) => (
+                  <div key={stat.label} style={spot(i)} className="min-w-0">
+                    <dt className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
+                      {stat.label}
+                    </dt>
+                    <dd className="mt-1 font-mono text-2xl font-semibold whitespace-nowrap text-(--spot) sm:text-3xl">
+                      {stat.value}
+                    </dd>
+                    {"note" in stat && stat.note && (
+                      <dd className="mt-1 text-xs text-muted-foreground">{stat.note}</dd>
+                    )}
+                  </div>
+                ))}
+              </dl>
             </div>
           </Reveal>
-        </li>
-      ))}
-    </ul>
-  </Section>
-);
+        ))}
+      </div>
+
+      {/* Scholastic Highlights */}
+      <ul className="mt-4 flex flex-col gap-3">
+        {highlights.map((h, i) => (
+          <li key={h.title}>
+            <Reveal delay={i * 0.04} className="h-full">
+              <div
+                style={spot(i)}
+                onPointerMove={trackPointer}
+                className={cn(
+                  "spotlight-card h-full rounded-xl border bg-surface p-5",
+                  i === 0 && "border-2 border-brand-4 bg-brand-4/10 p-7",
+                )}
+              >
+                <Award className="size-4 text-(--spot)" aria-hidden />
+                <h3
+                  className={cn(
+                    "mt-3 font-semibold tracking-tight",
+                    i === 0 ? "text-3xl text-brand-4" : "text-lg",
+                  )}
+                >
+                  {h.title}
+                </h3>
+                <p className="mt-1.5 text-base leading-relaxed text-foreground/85">{h.detail}</p>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
 }
+
 
 export function Contact() {
   const linkRow =

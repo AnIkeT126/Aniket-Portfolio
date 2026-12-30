@@ -417,29 +417,33 @@ export const skills = [
   },
 ] as const;
 
+
 export const education = {
   school: "Amrita Vishwa Vidyapeetham",
   degree: "B.Tech in Computer Science & Engineering (Cyber Security)",
   dates: "Oct 2020 – Jul 2024",
   stats: [
     { label: "CGPA", value: "9.68", note: "Highest SGPA 9.91" },
-    { label: "Rank", value: "Rank 1", note: "in 7 of 8 semesters" },
+    {label: "Awarded", value: "Gold Medalist", note: "for top academic standing across the graduating batch"}
   ],
   earlier: [
     {
-      school: "Central Board of Secondary Education (CBSE)",
+      school: "Central Board of Secondary Education\n(CBSE)",
       degree: "Intermediate (Class XII)",
       dates: "May 2019",
       stats: [
         { label: "Percentage", value: "94%", note: "95/100 in Physics, Chemistry & Mathematics" },
+        { label: "Rank", value: "2nd", note: "Department Rank 2 among the graduating science class" },
       ],
     },
     {
-      school: "Indian Certificate of Secondary Education (ICSE)",
+      school: "Indian Certificate of Secondary Education\n(ICSE)",
       degree: "High School (Class X)",
       dates: "May 2017",
       stats: [
         { label: "Percentage", value: "92%", note: "" },
+        { label: "Honor", value: "Top 2%", note: "Ranked in the top 2%ile of students" },
+        
       ],
     },
   ],
